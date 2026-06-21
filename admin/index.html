@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>T&amp;T Printing — Yönetim / Admin</title>
+  <link rel="stylesheet" href="/admin/style.css" />
+</head>
+<body>
+  <!-- Login view -->
+  <div id="login" class="login-wrap hidden">
+    <div class="card login-card">
+      <div class="brand">T&amp;T Printing <small>Yönetim Paneli / Admin</small></div>
+      <form id="login-form" style="margin-top:18px">
+        <div class="field">
+          <label>E-posta / Email</label>
+          <input type="email" name="email" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label>Şifre / Password</label>
+          <input type="password" name="password" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="muted" style="color:var(--danger)"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:8px" type="submit">Giriş yap / Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App view -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">T&amp;T <small>Yönetim / Admin</small></div>
+      <nav class="nav" id="nav">
+        <button data-view="products" class="active">📦 <span>Ürünler / Products</span></button>
+        <button data-view="gallery">🖼️ <span>Galeri / Gallery</span></button>
+        <button data-view="reviews">⭐ <span>Yorumlar / Reviews</span></button>
+        <button data-view="custom">✉️ <span>Özel Sipariş / Custom</span></button>
+        <button data-view="orders">🧾 <span>Siparişler / Orders</span></button>
+        <button data-view="account">⚙️ <span>Hesap / Account</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="who"></div>
+        <button class="btn btn-sm" id="logout" style="margin-top:8px;width:100%">Çıkış / Sign out</button>
+      </div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/admin/app.js"></script>
+</body>
+</html>

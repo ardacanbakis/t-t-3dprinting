@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Admin accounts — two-person shop, app enforces max 2 active admins.
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Product {
+  id        String   @id // slug p1..p8
+  cat       String // 'functional' | 'decor' | 'tabletop' | 'custom'
+  price     Int // TRY, integer
+  rating    Float    @default(0) // derived avg of approved reviews
+  reviewsN  Int      @default(0) // derived count of approved reviews
+  material  String
+  colorsTr  String
+  colorsEn  String
+  dims      String
+  weight    String
+  leadTr    String
+  leadEn    String
+  nameTr    String
+  nameEn    String
+  descTr    String
+  descEn    String
+  featured  Boolean  @default(false)
+  active    Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  images  ProductImage[]
+  reviews Review[]
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  order     Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  name      String
+  rating    Int // 1-5
+  textTr    String
+  textEn    String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model GalleryItem {
+  id       String @id @default(cuid())
+  tagTr    String
+  tagEn    String
+  labelTr  String
+  labelEn  String
+  imageUrl String @default("")
+  ratio    String @default("1/1")
+  order    Int    @default(0)
+}
+
+model CustomOrderRequest {
+  id                String   @id @default(cuid())
+  name              String
+  email             String
+  ideaDescription   String
+  referenceImageUrl String?
+  quantity          Int      @default(1)
+  deadline          String?
+  budget            String?
+  status            String   @default("new") // new|in_review|quoted|accepted|declined|done
+  createdAt         DateTime @default(now())
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  lineItems     Json // [{ productId, nameSnapshot, priceSnapshot, qty }]
+  subtotal      Int
+  customerName  String?
+  customerEmail String?
+  status        String   @default("pending") // pending|paid|shipped|cancelled
+  iyzicoToken   String?
+  iyzicoPaymentId String?
+  paymentUrl    String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
